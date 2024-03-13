@@ -6,10 +6,10 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import ro.uvt.info.dw.model.web.AttributesResponse;
-import ro.uvt.info.dw.model.web.TimeSeriesDataResponse;
-import ro.uvt.info.dw.model.web.TimeSeriesRecordResponse;
-import ro.uvt.info.dw.model.web.TimeSeriesResponse;
+import ro.uvt.info.dw.rest.models.AssetsResponse;
+import ro.uvt.info.dw.rest.models.TimeSeriesDataResponse;
+import ro.uvt.info.dw.rest.models.TimeSeriesRecordResponse;
+import ro.uvt.info.dw.rest.models.TimeSeriesResponse;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -19,22 +19,6 @@ import java.util.List;
 @RestController
 @RequestMapping(path = "/api/tsData", produces = MediaType.APPLICATION_JSON_VALUE)
 public class TimeSeriesDataController {
-
-//    @Autowired
-//    AttributesRepository repository;
-//
-//    @GetMapping("/x")
-//    public void testGet() {
-//        repository.save(new SDAttribute()
-//            .setDataType(DataType.STRING)
-//            .name("hello world")
-//            .id("hllwld")
-//            .systemTime(new Date()));
-//
-//        List<SDAttribute> attributes = repository.findAll();
-//
-//        System.out.println(attributes);
-//    }
 
     /**
      * Usage example
@@ -66,6 +50,6 @@ public class TimeSeriesDataController {
 
         return new TimeSeriesDataResponse(
             new TimeSeriesResponse(assetId, tsDefinitionId, records),
-            includeAttributes ? new AttributesResponse() : null);
+            includeAttributes ? new AssetsResponse() : null);
     }
 }

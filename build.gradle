@@ -1,55 +1,38 @@
-plugins {
-    // id 'org.springframework.boot' version '2.3.0.M3'
-    // id 'org.springframework.boot' version '2.2.6.RELEASE'
-//    id 'org.springframework.boot' version '2.1.4.RELEASE'
-//    id 'io.spring.dependency-management' version '1.0.9.RELEASE'
-    id 'java'
+buildscript {
+    repositories {
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath "gradle.plugin.com.github.johnrengelman:shadow:7.1.2"
+    }
 }
 
-group 'ro.uvt.info.dw'
+// Once we apply the Shadow plugin, the shadowJar task will be ready to use
+// to build a self-contained (fat) jar using gradlew build shadowJar
+apply plugin: 'java'
+apply plugin: 'com.github.johnrengelman.shadow'
+
+group 'data-warehouse-starter'
 version '1.0-SNAPSHOT'
 
-sourceCompatibility = 1.8
+sourceCompatibility = 1.17
 
 repositories {
     mavenCentral()
-    // maven { url 'https://repo.spring.io/milestone' }
 }
 
 dependencies {
-    annotationProcessor 'org.projectlombok:lombok:1.18.2'
-    compileOnly         'org.projectlombok:lombok:1.18.2'
+    compileOnly 'org.projectlombok:lombok:1.18.26'
+    annotationProcessor 'org.projectlombok:lombok:1.18.26'
 
-    //implementation 'org.springframework.boot:spring-boot-starter-web'
-    compile 'org.springframework.boot:spring-boot-starter-web:2.2.6.RELEASE'
-    compile 'org.springframework.boot:spring-boot-starter-data-cassandra:2.2.6.RELEASE'
-    // compile 'org.springframework.boot:spring-boot-starter-data-mongodb:2.2.6.RELEASE'
+    implementation 'com.datastax.oss:java-driver-core:4.15.0'
+    implementation 'org.springframework.boot:spring-boot-starter-web:3.0.5'
+    implementation 'org.springframework.boot:spring-boot-starter-data-cassandra:3.0.5'
+    implementation 'org.springframework.boot:spring-boot-starter-data-mongodb:3.0.5'
 
-//    compile group: 'org.apache.spark', name: 'spark-core_2.12', version: '2.4.5'
-//    compile group: 'org.apache.spark', name: 'spark-sql_2.12',  version: '2.4.5'
-//    compile group: 'com.datastax.spark', name: 'spark-cassandra-connector_2.12', version: '2.4.2'
-//    compile 'com.datastax.dse:dse-spark-dependencies:' // {
-//        exclude group: 'com.datastax.dse', module: 'dse-java-driver-core'
-//        exclude group: 'org.apache.solr', module: 'solr-solrj'
-//    }
+    implementation 'com.jimmoores:quandl-core:2.0.0'
 
-    compile 'com.datastax.cassandra:cassandra-driver-core:3.6.0'
-    //compile 'com.impetus.kundera.core:kundera-core:3.13'
-    //compile 'com.impetus.kundera.client:kundera-cassandra:3.13'   
-    compile 'com.impetus.kundera.client:kundera-cassandra-ds-driver:3.13'
-    //compile 'com.impetus.kundera.client:kundera-mongo:3.13'
-    compile 'org.mongodb:mongo-java-driver:3.10.1'
-    compile 'com.datastax.cassandra:cassandra-driver-mapping:3.7.1'
-    compile 'com.jimmoores:quandl-core:2.0.0'
-
-    //testCompile group: 'org.cassandraunit', name: 'cassandra-unit', version:'3.5.0.1'
-    testImplementation('org.springframework.boot:spring-boot-starter-test') {
-        exclude group: 'org.junit.vintage', module: 'junit-vintage-engine'
-    }
-    testCompile group: 'junit', name: 'junit', version: '4.12'
-    testCompile group: 'org.springframework.boot', name: 'spring-boot-starter-test', version: '2.1.4.RELEASE'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test:3.0.5'
 }
-
-test {
-    useJUnitPlatform()
-}  
